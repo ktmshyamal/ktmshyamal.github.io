@@ -1,6 +1,6 @@
 # Gayan Shyamal — Portfolio
 
-Personal portfolio of **Gayan Shyamal**, Visual & Motion Designer based in Horana, Sri Lanka.
+Personal portfolio of **Gayan Shyamal**, Visual & Motion Designer and Video Editor from Sri Lanka.
 
 **Live site:** https://ktmshyamal.github.io/
 
