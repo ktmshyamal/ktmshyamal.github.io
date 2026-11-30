@@ -539,6 +539,77 @@ html.rv-on .rv.in .ph img,html.rv-on .rv.in.cimg video{scale:1}
   html.rv-on .rv-h .ri,html.rv-on .rv{transform:none;translate:none;opacity:1;transition:none}
   .gate{transition:opacity .4s,visibility 0s linear .4s}.gate.out{transform:none;opacity:0}
 }
+/* ============ Neon layer ============
+   Two neon colours travel with you down the page: each section hands the page a new pair and everything glowing
+   (title accents, buttons, cards, bars, the pointer, the light behind the page) fades across to it. */
+@property --n1{syntax:'<color>';inherits:true;initial-value:#ff9a3c}
+@property --n2{syntax:'<color>';inherits:true;initial-value:#ff3df2}
+:root{--n1:#ff9a3c;--n2:#ff3df2;transition:--n1 1.4s ease,--n2 1.4s ease}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(40vw 40vw at 12% 18%,color-mix(in srgb,var(--n1) 22%,transparent),transparent 70%),
+             radial-gradient(44vw 44vw at 88% 78%,color-mix(in srgb,var(--n2) 20%,transparent),transparent 70%);
+  animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.08)}}
+h2 em,.ctext h2 em,.sc-title{background:linear-gradient(90deg,var(--n1),var(--n2),var(--n1));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s linear infinite}
+.sc-title{background-image:linear-gradient(90deg,#fff,#fff 40%,var(--n1) 60%,#fff 80%);background-size:250% 100%}
+@keyframes sheen{to{background-position:-200% 0}}
+.eyebrow::before{background:var(--n1);box-shadow:0 0 12px 2px var(--n1)}
+.stats dd{background:linear-gradient(120deg,var(--ink) 30%,var(--n1) 70%,var(--n2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill:hover{box-shadow:0 0 0 1px var(--n1),0 0 34px -4px var(--n1)}
+.pill .dot,.pill.dark{background:linear-gradient(135deg,var(--n1),var(--n2))}
+.pill.dark .dot{background:var(--dark);color:#fff}
+html.stuck .nav{box-shadow:0 0 0 1px color-mix(in srgb,var(--n1) 35%,transparent),0 0 40px -12px var(--n1),0 20px 50px -20px rgba(0,0,0,.6)}
+.cur-dot{background:var(--n1);box-shadow:0 0 12px 3px var(--n1)}
+.cur-ring{border-color:color-mix(in srgb,var(--n1) 70%,#fff)}
+.sc-prog,.sc-th i{background:linear-gradient(90deg,var(--n1),var(--n2))}
+.sc-th[aria-current="true"]{box-shadow:0 0 0 2px var(--n1),0 0 34px -4px var(--n1)}
+.svc-row:hover .svc-n{color:var(--n1);text-shadow:0 0 12px var(--n1)}
+.svc-row h3{background:linear-gradient(90deg,var(--ink) 0%,var(--ink) 50%,var(--n1) 75%,var(--n2) 100%);background-size:200% 100%;background-position:0 0;-webkit-background-clip:text;background-clip:text;color:transparent;transition:transform .6s cubic-bezier(.2,.7,.2,1),background-position .8s ease}
+.svc-row:hover h3{background-position:100% 0}
+.svc-row:hover .arr,.card:hover .arr{background:linear-gradient(135deg,var(--n1),var(--n2));color:var(--dark);border-color:transparent;box-shadow:0 0 22px -2px var(--n1)}
+.filters button[aria-pressed="true"]{background:linear-gradient(135deg,var(--n1),var(--n2));color:var(--dark);box-shadow:0 0 22px -6px var(--n1)}
+.mq-track i{color:var(--n1);text-shadow:0 0 18px var(--n1)}
+.mq-track .ol{-webkit-text-stroke:1.4px color-mix(in srgb,var(--n2) 70%,#fff)}
+.cpanel{background:radial-gradient(ellipse 80% 90% at 0% 100%,color-mix(in srgb,var(--n1) 26%,transparent),transparent 60%),radial-gradient(ellipse 70% 80% at 100% 0%,color-mix(in srgb,var(--n2) 26%,transparent),transparent 60%),var(--surface)}
+.bigname{background:linear-gradient(180deg,var(--ink) 20%,color-mix(in srgb,var(--n1) 60%,transparent) 70%,transparent 100%);-webkit-background-clip:text;background-clip:text}
+.bigname em{background:linear-gradient(90deg,var(--n1),var(--n2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ============ Work slider ============
+   Projects sit on one long strip. Drag it, flick it, swipe it or use the arrows; cards lean with the speed of the
+   drag and their images slide a little inside the frame as they travel. */
+.slider{position:relative;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)))}
+.track.grid{display:flex;gap:clamp(14px,1.6vw,24px);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;
+  padding:10px max(16px,calc((100vw - 1240px) / 2)) 26px;scroll-padding-inline:max(16px,calc((100vw - 1240px) / 2));
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.track::-webkit-scrollbar{display:none}
+.track.drag{cursor:grabbing;scroll-snap-type:none}
+.track.drag .card{pointer-events:none}
+.track .card,.track .card.w3,.track .card.w6{flex:none;width:clamp(260px,26vw,390px);grid-column:auto;transform-origin:50% 100%;will-change:transform}
+.track .card .ph,.track .card.w3 .ph,.track .card.w6 .ph{aspect-ratio:4/5}
+.track .card:nth-child(3n+2) .ph{aspect-ratio:4/4.4}
+.track .card .ph img{width:118%;max-width:none;margin-left:-9%;transform:translateX(var(--px,0px))}
+.track .card:hover .ph img{transform:translateX(var(--px,0px)) scale(1.06)}
+.track .card .ph{box-shadow:0 0 0 1px var(--line);transition:box-shadow .4s}
+.track .card:hover .ph{box-shadow:0 0 0 1px var(--n1),0 0 46px -10px var(--n1)}
+.sl-ui{display:flex;align-items:center;gap:18px;max-width:1240px;margin:6px auto 0;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+@media (min-width:1273px){.sl-ui{padding-inline:0}}
+.sl-prog{flex:1;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.sl-prog i{display:block;height:100%;width:var(--w,20%);transform:translateX(var(--x,0%));background:linear-gradient(90deg,var(--n1),var(--n2));box-shadow:0 0 12px var(--n1);border-radius:2px}
+.sl-hint{font:500 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sl-btns{display:flex;gap:8px}
+.sl-btn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-size:18px;transition:background .3s,box-shadow .3s,color .3s}
+.sl-btn:hover{background:linear-gradient(135deg,var(--n1),var(--n2));color:var(--dark);box-shadow:0 0 26px -4px var(--n1)}
+.sl-btn:disabled{opacity:.35;pointer-events:none}
+#work .more{margin-top:28px}
+@media (max-width:700px){
+  .track.grid{scroll-snap-type:x mandatory;cursor:auto}
+  .track .card{width:78vw;scroll-snap-align:start}
+  .sl-hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  body::before,h2 em,.sc-title{animation:none}
+  :root{transition:none}
+}
 </style>
 </head>
 <body>
@@ -592,7 +663,7 @@ html.rv-on .rv.in .ph img,html.rv-on .rv.in.cimg video{scale:1}
       </div>
       <dl class="stats">
         <div><dt>Years designing and editing</dt><dd data-to="4" data-suffix="+">4+</dd></div>
-        <div><dt>Projects on Behance</dt><dd data-to="24">24</dd></div>
+        <div><dt>Featured projects</dt><dd data-to="13" id="statProjects">13</dd></div>
         <div><dt>Creative disciplines</dt><dd data-to="4">4</dd></div>
       </dl>
     </div>
@@ -644,7 +715,7 @@ html.rv-on .rv.in .ph img,html.rv-on .rv.in.cimg video{scale:1}
         <button type="button" data-f="social" aria-pressed="false">AI &amp; Social</button>
       </div>
     </div>
-    <div class="grid" id="grid">
+    <div class="slider" id="slider"><div class="grid track" id="grid">
 <!-- WORK:START · generated from data/projects.json by scripts/sync_behance.py -->
         <a class="card" data-cat="social" href="https://www.behance.net/gallery/232567325/LinkdIn-Post" target="_blank" rel="noopener" aria-label="LinkedIn Posts, Social media. Opens on Behance.">
           <span class="ph"><img src="assets/work/linkdin-post.jpg" alt="LinkedIn post designs" loading="lazy" decoding="async" width="808" height="632"><span class="tag">AI &amp; Social</span></span>
@@ -700,6 +771,8 @@ html.rv-on .rv.in .ph img,html.rv-on .rv.in.cimg video{scale:1}
         </a>
 <!-- WORK:END -->
     </div>
+      <div class="sl-ui"><div class="sl-prog" aria-hidden="true"><i id="slBar"></i></div><span class="sl-hint" aria-hidden="true">Drag or swipe</span><div class="sl-btns"><button class="sl-btn" id="slPrev" type="button" aria-label="Previous projects">←</button><button class="sl-btn" id="slNext" type="button" aria-label="Next projects">→</button></div></div>
+    </div>
     <p class="more"><a class="pill dark mag" href="https://www.behance.net/ktmshyamal" target="_blank" rel="noopener"><span class="dot" aria-hidden="true">↗</span>All projects on Behance</a></p>
   </section>
 
@@ -745,7 +818,7 @@ html.rv-on .rv.in .ph img,html.rv-on .rv.in.cimg video{scale:1}
         <h2>Let’s make something <em>unforgettable</em></h2>
         <p class="body">Open to remote work with teams anywhere. Send a brief, a mood board or a rough idea.</p>
         <div class="mailrow"><span class="mail" id="mail">ktmshyamal@gmail.com</span><button class="pill dark mag" id="copybtn" type="button"><span class="dot" aria-hidden="true">⧉</span><span id="copylbl">Copy email</span></button></div>
-        <ul class="links"><li><a href="https://www.behance.net/ktmshyamal" target="_blank" rel="noopener">Behance ↗</a></li><li><a href="https://www.linkedin.com/in/gayan-shyamal/" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><span>Instagram @gayanshyamal</span></li><li><span>YouTube · Unforgettable Sri Lanka</span></li></ul>
+        <ul class="links"><li><a href="https://www.behance.net/ktmshyamal" target="_blank" rel="noopener">Behance ↗</a></li><li><a href="https://www.linkedin.com/in/gayan-shyamal/" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="https://www.instagram.com/gayanshyamal/" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="https://www.youtube.com/@GAYANSHYAMAL" target="_blank" rel="noopener">YouTube ↗</a></li></ul>
       </div>
       <figure class="cimg"><video muted loop playsinline preload="none" poster="assets/films/mountain-portal-poster.jpg" data-src="assets/films/mountain-portal-preview.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video><figcaption class="glass">The doorway · short film</figcaption></figure>
     </div>
@@ -877,7 +950,7 @@ html.rv-on .rv.in .ph img,html.rv-on .rv.in.cimg video{scale:1}
 
     /* Work grid: rows of three standard cards and two wide ones, arranged so every row closes, whatever the filter. */
     const grid = document.getElementById('grid');
-    const layout = () => {
+    const layout = () => { return;
       const vis = Array.from(grid.querySelectorAll('.card')).filter(c => !c.hidden);
       vis.forEach(c => c.classList.remove('w3', 'w6'));
       const n = vis.length;
@@ -964,6 +1037,85 @@ html.rv-on .rv.in .ph img,html.rv-on .rv.in.cimg video{scale:1}
       /* cards revealed again after a filter change are shown at once */
       document.querySelectorAll('.filters button, [data-show]').forEach(b => b.addEventListener('click', () => document.querySelectorAll('#grid .card').forEach(c => c.classList.add('in'))));
     }
+  })();
+
+  /* ---------- Neon and slider ---------- */
+  (() => {
+    const root = document.documentElement;
+    /* Each section hands the page its pair of neon colours. */
+    const PAL = { top: ['#ff9a3c', '#ff3df2'], about: ['#8a5cff', '#21e6ff'], services: ['#21e6ff', '#b6ff3b'], work: ['#ff3df2', '#21e6ff'],
+                  films: ['#ffb13c', '#ff3d7f'], contact: ['#b06bff', '#ff3df2'] };
+    const secs = Object.keys(PAL).map(id => document.getElementById(id)).filter(Boolean);
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const c = PAL[e.target.id]; root.style.setProperty('--n1', c[0]); root.style.setProperty('--n2', c[1]); } }),
+        { rootMargin: '-45% 0px -45% 0px' });
+      secs.forEach(x => io.observe(x));
+    }
+
+    /* The featured-projects number follows the real list. */
+    const statP = document.getElementById('statProjects'), allCards = document.querySelectorAll('#grid .card');
+    if (statP) { statP.dataset.to = allCards.length; statP.textContent = allCards.length; }
+
+    /* Work slider */
+    const tr = document.getElementById('grid'), bar = document.getElementById('slBar');
+    const prev = document.getElementById('slPrev'), next = document.getElementById('slNext');
+    if (!tr) return;
+    const cardsAll = Array.from(tr.querySelectorAll('.card'));
+    let vel = 0, lastX = tr.scrollLeft, lean = 0, raf = 0;
+    const ui = () => {
+      const max = tr.scrollWidth - tr.clientWidth, f = max > 0 ? tr.scrollLeft / max : 0, w = Math.max(.08, tr.clientWidth / tr.scrollWidth);
+      bar.style.setProperty('--w', (w * 100).toFixed(2) + '%');
+      bar.style.setProperty('--x', (f * (1 / w - 1) * 100).toFixed(2) + '%');
+      prev.disabled = tr.scrollLeft < 4; next.disabled = tr.scrollLeft > max - 4;
+    };
+    /* cards lean with speed; images drift inside their frames with position */
+    const frame = () => {
+      const d = tr.scrollLeft - lastX; lastX = tr.scrollLeft;
+      vel += (d - vel) * .25; lean += (Math.max(-10, Math.min(10, vel * .35)) - lean) * .18;
+      const mid = tr.getBoundingClientRect().left + tr.clientWidth / 2;
+      cardsAll.forEach(c => {
+        if (c.hidden) return;
+        const r = c.getBoundingClientRect(); if (r.right < -200 || r.left > innerWidth + 200) return;
+        const off = (r.left + r.width / 2 - mid) / innerWidth;
+        if (!reduce) { c.style.transform = `skewX(${(-lean * .6).toFixed(2)}deg) rotate(${(lean * .08).toFixed(2)}deg)`; c.style.setProperty('--px', (-off * 40).toFixed(1) + 'px'); }
+      });
+      ui();
+      raf = (Math.abs(vel) > .05 || Math.abs(lean) > .02 || dragging) ? requestAnimationFrame(frame) : 0;
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    tr.addEventListener('scroll', kick, { passive: true });
+    addEventListener('resize', () => { ui(); kick(); });
+
+    /* drag with a mouse, with a flick at the end */
+    let dragging = false, sx = 0, sl = 0, moved = 0, lx = 0, lt = 0, v = 0, gid = 0;
+    tr.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      gid++; dragging = true; moved = 0; sx = lx = e.clientX; sl = tr.scrollLeft; lt = performance.now(); v = 0;
+      tr.setPointerCapture(e.pointerId); kick();
+    });
+    tr.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx));
+      if (moved > 5) tr.classList.add('drag');
+      tr.scrollLeft = sl - dx;
+      const now = performance.now(); v = (e.clientX - lx) / Math.max(1, now - lt); lx = e.clientX; lt = now;
+    });
+    const end = () => {
+      if (!dragging) return; dragging = false;
+      setTimeout(() => tr.classList.remove('drag'), 0);
+      let speed = -v * 16; const my = ++gid; const glide = () => { if (my !== gid || Math.abs(speed) < .4) return; tr.scrollLeft += speed; speed *= .94; requestAnimationFrame(glide); };
+      if (!reduce) glide();
+    };
+    tr.addEventListener('pointerup', end); tr.addEventListener('pointercancel', end);
+    tr.addEventListener('click', e => { if (moved > 5) { e.preventDefault(); e.stopPropagation(); } }, true);
+    tr.addEventListener('dragstart', e => e.preventDefault());
+
+    const page = dir => { gid++; const c = cardsAll.find(x => !x.hidden); const step = c ? c.getBoundingClientRect().width + 20 : 400; tr.scrollBy({ left: dir * step * Math.max(1, Math.floor(tr.clientWidth / step) - 0), behavior: reduce ? 'auto' : 'smooth' }); };
+    prev.addEventListener('click', () => page(-1)); next.addEventListener('click', () => page(1));
+    tr.tabIndex = 0; tr.setAttribute('role', 'region'); tr.setAttribute('aria-label', 'Projects, scroll sideways');
+    tr.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); page(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); page(-1); } });
+    document.querySelectorAll('.filters button, [data-show]').forEach(b => b.addEventListener('click', () => { tr.scrollTo({ left: 0 }); requestAnimationFrame(() => { ui(); kick(); }); }));
+    ui(); kick();
   })();
 
   /* ---------- Motion ---------- */
